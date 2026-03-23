@@ -1,0 +1,104 @@
+/* ===== GERAL ===== */
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0a0a0a;
+  color:white;
+}
+
+/* HERO */
+.hero{
+  background:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092');
+  background-size:cover;
+  background-position:center;
+  height:90vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1, .hero p{
+  background:rgba(0,0,0,0.6);
+  padding:10px;
+  border-radius:10px;
+}
+
+/* BOTÃO */
+.btn{
+  background:#ff3c00;
+  border:none;
+  padding:15px 25px;
+  color:white;
+  font-size:18px;
+  border-radius:30px;
+  margin-top:20px;
+  cursor:pointer;
+}
+
+/* SOBRE */
+.sobre{
+  padding:30px;
+  text-align:center;
+}
+
+/* GALERIA */
+.galeria{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:20px;
+}
+
+.galeria img{
+  width:150px;
+  border-radius:10px;
+}
+
+/* MENU */
+.menu{
+  padding:20px;
+}
+
+.item{
+  background:#1a1a1a;
+  margin:10px 0;
+  padding:20px;
+  border-radius:15px;
+  display:flex;
+  justify-content:space-between;
+  animation:fade 0.5s ease;
+  cursor:pointer;
+}
+
+.item:hover{
+  background:#ff3c00;
+  color:white;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* CONTACTO */
+.contacto{
+  padding:20px;
+  text-align:center;
+}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  padding:15px;
+  border-radius:50%;
+  font-size:22px;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurante Sabor & Fogo | Pedido Online</title>
+<style>
+/* ===== GERAL ===== */
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0a0a0a;
+  color:white;
+}
+
+/* HERO */
+.hero{
+  background:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092');
+  background-size:cover;
+  background-position:center;
+  height:90vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1, .hero p{
+  background:rgba(0,0,0,0.6);
+  padding:10px;
+  border-radius:10px;
+}
+
+/* BOTÃO */
+.btn{
+  background:#ff3c00;
+  border:none;
+  padding:15px 25px;
+  color:white;
+  font-size:18px;
+  border-radius:30px;
+  margin-top:20px;
+  cursor:pointer;
+}
+
+/* SOBRE */
+.sobre{
+  padding:30px;
+  text-align:center;
+}
+
+/* GALERIA */
+.galeria{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:20px;
+}
+
+.galeria img{
+  width:150px;
+  border-radius:10px;
+}
+
+/* MENU */
+.menu{
+  padding:20px;
+}
+
+.item{
+  background:#1a1a1a;
+  margin:10px 0;
+  padding:20px;
+  border-radius:15px;
+  display:flex;
+  justify-content:space-between;
+  animation:fade 0.5s ease;
+  cursor:pointer;
+}
+
+.item:hover{
+  background:#ff3c00;
+  color:white;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* CONTACTO */
+.contacto{
+  padding:20px;
+  text-align:center;
+}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  padding:15px;
+  border-radius:50%;
+  font-size:22px;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>🍽️ Restaurante Sabor & Fogo</h1>
+  <p>Comida deliciosa entregue na sua casa</p>
+  <button class="btn" id="pedidoBtn">Fazer Pedido Agora</button>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre">
+  <h2>Sobre Nós</h2>
+  <p>Somos um restaurante em Luanda especializado em comida saborosa, rápida e de qualidade.</p>
+</section>
+
+<!-- GALERIA -->
+<div class="galeria">
+  <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="Prato 1">
+  <img src="https://images.unsplash.com/photo-1555992336-03a23c7b20ee" alt="Prato 2">
+  <img src="https://images.unsplash.com/photo-1544025162-d76694265947" alt="Prato 3">
+</div>
+
+<!-- MENU -->
+<section class="menu">
+  <h2>Menu</h2>
+  <div class="item" data-item="Frango Grelhado - 3.500 Kz">🍗 Frango Grelhado <span>3.500 Kz</span></div>
+  <div class="item" data-item="Arroz com Carne - 2.500 Kz">🍛 Arroz com Carne <span>2.500 Kz</span></div>
+  <div class="item" data-item="Hambúrguer Especial - 2.000 Kz">🍔 Hambúrguer Especial <span>2.000 Kz</span></div>
+  <div class="item" data-item="Batata Frita - 1.000 Kz">🍟 Batata Frita <span>1.000 Kz</span></div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section class="sobre">
+  <h2>⭐ Avaliações</h2>
+  <p>⭐ “Comida muito boa!”</p>
+  <p>⭐ “Entrega rápida e confiável”</p>
+  <p>⭐ “Melhor restaurante da zona!”</p>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto">
+  <h2>Contacto</h2>
+  <p>📍 Luanda</p>
+  <p>📞 953492811</p>
+</section>
+
+<!-- BOTÃO WHATSAPP -->
+<div class="whatsapp" id="whatsappBtn">💬</div>
+
+<script>
+// Número do WhatsApp do restaurante (código do país incluído, sem + ou 0)
+const numero = '244953492811';
+
+// Função para abrir WhatsApp no celular
+function abrirWhatsApp(mensagem) {
+  const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+  window.open(url, '_blank'); // abre no app ou WhatsApp Web
+}
+
+// Botão de pedido genérico
+document.getElementById('pedidoBtn').addEventListener('click', function() {
+  abrirWhatsApp('Olá, quero fazer um pedido');
+});
+
+// Botão WhatsApp fixo
+document.getElementById('whatsappBtn').addEventListener('click', function() {
+  abrirWhatsApp('');
+});
+
+// Tornar cada item do menu clicável
+const items = document.querySelectorAll('.menu .item');
+items.forEach(item => {
+  item.addEventListener('click', () => {
+    const pedido = item.getAttribute('data-item');
+    abrirWhatsApp(`Olá, quero pedir: ${pedido}`);
+  });
+});
+</script>
+
+</body>
+</html>
